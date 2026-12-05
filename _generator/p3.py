@@ -1,0 +1,57 @@
+from p2 import *
+def about():
+  sch=[biz_schema(),crumbs_schema([('About','about.html')])]
+  pay=''.join(f'<li>{ic("cash")}{E(p)}</li>' for p in PAYMENT)
+  return head(f'About Us: Family-Owned Since 2013 | {NAME}','Simple Solutions Lawn Maintenance, Inc. was founded by John and Joanna Scarlett: a local, family-owned lawn care company serving Putnam and Flagler Counties, FL since 2013.','about.html',sch)+header('about.html')+phero('Your local, family-owned lawn care team since 2013','About Simple Solutions','A great yard should be simple to maintain.',[('fb-mower','On the trailer · ready to roll'),('s-lawn33','Lakeside lawn · fresh cut')],'ABOUT US',crumbs=[('About',None)])+f'''
+<section class="sec"><div class="wrap svc-g"><div class="svc-tx" data-r><p class="kick"><span class="kd"></span>Our story</p><h2>Built on reliability and hard work</h2><p>At Simple Solutions Lawn Maintenance, Inc., we believe that a great yard should be simple to maintain. Founded over a decade ago by John and Joanna Scarlett, our company was built on a foundation of reliability, hard work, and a deep commitment to our Northeast Florida community.</p><p>We understand the frustration of hiring a service that doesn’t show up or doesn’t treat your property with respect. That’s why we’ve dedicated ourselves to being the “simple solution” for homeowners and businesses alike, offering professional results with the personal touch of a local, family-run business.</p><p>We bring professional equipment and a personal touch to every yard we maintain. Whether you need a standard weekly mow or specialized landscaping projects, the solution is simple: give us a call and let us handle the hard work.</p></div>
+<aside class="meter v" data-r><p class="meter-k">{ic('clock')} Hour meter</p>{odo('2013','Family-owned since')}{odo('5.0','Google rating','5.0 out of 5')}{odo(str(RCOUNT),'Google reviews')}</aside></div></section>
+<section class="sec alt"><div class="wrap">{sec_h('The family team','Who you’ll talk to')}<div class="team"><div class="tm" data-r><span class="tm-i">{ic('mower')}</span><h3>John Scarlett</h3><p class="tm-r">Owner/Operator</p><a class="btn call" href="tel:{TEL}">{ic('phone')} {PHONE}</a></div><div class="tm" data-r><span class="tm-i">{ic('cal')}</span><h3>Joanna Scarlett</h3><p class="tm-r">Office Manager</p><a class="btn call" href="tel:{TEL2}">{ic('phone')} {PHONE2}</a></div></div></div></section>
+<section class="sec"><div class="wrap ab-g"><figure class="ab-sign" data-r>{img('fb-sign',sizes='(max-width:800px) 92vw, 560px')}<figcaption>The sign on our trailer says it all.</figcaption></figure><div data-r><p class="kick"><span class="kd"></span>How we work</p><h2>The simple way to pay</h2><p>Paying for your service is as easy as the rest of it.</p><ul class="pay">{pay}</ul><p>Checks go to our mailing address:<br><b>{'<br>'.join(MAIL_ADDR)}</b></p></div></div></section>
+{cta_band('Let us handle the hard work','Call John or Joanna for a free, no-obligation quote.')}'''+footer()
+def faq():
+  sch=[biz_schema(),crumbs_schema([('FAQ','faq.html')]),faq_schema(FAQ)]
+  return head(f'Frequently Asked Questions | {NAME}','Answers about service areas, scheduling, what a standard lawn visit includes, cleanups, flower beds, commercial and HOA service, estimates and payment at Simple Solutions Lawn Maintenance.','faq.html',sch)+header('faq.html')+phero('Questions, answered','Frequently asked questions','Everything people usually ask before getting on the route.',[('s-path','Large lawn · mowed &amp; edged'.replace('&amp;','&'))],'FAQ',crumbs=[('FAQ',None)])+f'''
+<section class="sec"><div class="wrap narrow">{faq_list(FAQ)}</div></section>{cta_band('Still have a question?','Call John or Joanna. Getting a quote is simple and free.')}'''+footer()
+def tips():
+  sch=[biz_schema(),crumbs_schema([('Lawn tips','tips.html')])]
+  posts=''.join(f'<a class="tip" href="tips-{p["slug"]}.html" data-r>{img(p["img"],sizes="(max-width:700px) 90vw, 380px")}<span class="tip-k">April 2026</span><h3>{p["title"]}</h3><p>{p["dek"]}</p></a>' for p in POSTS)
+  return head(f'Lawn Tips for Northeast Florida | {NAME}','Lawn and landscape tips from Simple Solutions Lawn Maintenance: sod vs. seed in Florida, why gutter cleaning matters in storm season, and five simple ways to boost curb appeal.','tips.html',sch)+header('tips.html')+phero('From the blog','Lawn tips','Practical advice for Florida yards from the Simple Solutions team.',[('s-lawn32','Front lawn · fresh cut')],'LAWN TIPS',crumbs=[('Lawn tips',None)],cta=False)+f'<section class="sec"><div class="wrap"><div class="tips">{posts}</div></div></section>{cta_band("Rather not do it yourself?","Let the family team at Simple Solutions take it off your plate.")}'+footer()
+def post(p):
+  body=''
+  for t,v in p['body']:
+    if t=='p': body+=f'<p>{E(v)}</p>'
+    elif t=='h2': body+=f'<h2>{E(v)}</h2>'
+    elif t=='ul': body+='<ul class="ticks">'+''.join(f'<li>{ic("check")}<span>{x}</span></li>' for x in v)+'</ul>'
+  path=f'tips-{p["slug"]}.html'
+  sch=[biz_schema(),crumbs_schema([('Lawn tips','tips.html'),(p['title'],path)]),{"@context":"https://schema.org","@type":"BlogPosting","headline":p['title'],"datePublished":p['date'],"author":{"@type":"Organization","name":LEGAL},"publisher":{"@id":BASE+"#business"},"image":BASE+isrc(p['img'],1),"mainEntityOfPage":BASE+path}]
+  other=''.join(f'<a class="sib" href="tips-{x["slug"]}.html">{ic("leaf")}<span>{x["title"]}</span></a>' for x in POSTS if x is not p)
+  rel={'sod-vs-seed':'sod-installation','gutter-cleaning':'gutter-cleaning','curb-appeal':'landscape-beds'}[p['slug']]
+  rs=next(s for s in SVC if s['slug']==rel)
+  return head(f'{p["title"]} | {NAME}',p['dek']+' Lawn tips from Simple Solutions Lawn Maintenance in Putnam and Flagler Counties, FL.',path,sch,og=isrc(p['img'],1))+header('tips.html')+phero('Lawn tips · April 26, 2026',p['title'],p['dek'],[(p['img'],PHOTOS[p['img']][1])],'LAWN TIPS',crumbs=[('Lawn tips','tips.html'),(p['title'][:28]+'…',None)],cta=False)+f'''
+<section class="sec"><div class="wrap art-g"><article class="art" data-r>{body}</article><aside class="svc-card" data-r><h3>{ic(rs['icon'])} {rs['name']}</h3><p>{rs['short']}</p><a class="btn" href="{rs['slug']}.html">See the service {ic('arrow')}</a><a class="btn call" href="tel:{TEL}">{ic('phone')} {PHONE}</a></aside></div></section>
+<section class="sec alt"><div class="wrap">{sec_h('Keep reading','More lawn tips')}<div class="sibs">{other}</div></div></section>{cta_band('Ready for a transformation?','Contact John or Joanna Scarlett today for a FREE estimate.')}'''+footer()
+def contact():
+  sch=[biz_schema(),crumbs_schema([('Contact','contact.html')])]
+  svcs=''.join(f'<label class="ck"><input type="checkbox" name="svc" value="{s["name"]}" data-slug="{s["slug"]}"><span>{ic(s["icon"])}{s["name"]}</span></label>' for s in SVC)
+  towns=''.join(f'<option>{t}</option>' for t in PUTNAM+FLAGLER)+'<option>Other (Putnam or Flagler County)</option>'
+  week=''
+  for i,(d,h) in enumerate(HOURS):
+    if h=='Closed': week+=f'<li class="hc-d closed" data-dow="{(i+1)%7}"><b>{d[:3]}</b><span class="hc-bar"></span><small>Closed</small></li>'
+    else:
+      o,c=HOURS_JS[(i+1)%7]
+      week+=f'<li class="hc-d" data-dow="{(i+1)%7}"><b>{d[:3]}</b><span class="hc-bar"><i style="--a:{(o-7)/11*100:.1f}%;--b:{(c-7)/11*100:.1f}%"></i></span><small>{h}</small></li>'
+  return head(f'Contact & Free Estimates | {NAME}',f'Call John at {PHONE} or Joanna at {PHONE2} for a free lawn care estimate in Putnam and Flagler Counties, FL. Office hours Mon–Fri 8–5, Sat 8–12.','contact.html',sch)+header('contact.html')+phero('Get in touch with Simple Solutions','Contact us','Getting a quote is simple and free. Call John or Joanna directly, or fill out a route card below.',[('fb-lawn24','Front lawn · trimmed hedge')],'CONTACT',crumbs=[('Contact',None)])+f'''
+<section class="sec"><div class="wrap ct-g"><div class="ct-cards"><div class="ctc" data-r><span class="tm-i">{ic('mower')}</span><div><h3>John Scarlett</h3><p>Owner/Operator</p><a class="big-ph" href="tel:{TEL}">{PHONE}</a></div></div><div class="ctc" data-r><span class="tm-i">{ic('cal')}</span><div><h3>Joanna Scarlett</h3><p>Office Manager</p><a class="big-ph" href="tel:{TEL2}">{PHONE2}</a></div></div>
+<div class="ctc sm" data-r>{ic('mail')}<div><h3>Email</h3><a href="mailto:{EMAIL}">{EMAIL}</a></div></div><div class="ctc sm" data-r>{ic('pin')}<div><h3>Mailing address</h3><p>{'<br>'.join(MAIL_ADDR)}</p></div></div><div class="ctc sm" data-r>{ic('cash')}<div><h3>Payment</h3><p>{' · '.join(E(p) for p in PAYMENT)}</p></div></div></div>
+<form class="route" id="route" data-r novalidate><div class="rc-head"><span class="rc-hole" aria-hidden="true"></span><p class="kick"><span class="kd"></span>Route card</p><h2>Request a free estimate</h2><p>Fill this out and it opens a ready-to-send email to John. Prefer the phone? Call {PHONE}.</p></div>
+<fieldset><legend>Property</legend><div class="seg2"><label><input type="radio" name="type" value="Residential" checked><span>{ic('home')} Residential</span></label><label><input type="radio" name="type" value="Commercial / HOA"><span>{ic('building')} Commercial / HOA</span></label></div></fieldset>
+<fieldset><legend>Services</legend><div class="cks">{svcs}</div></fieldset>
+<fieldset><legend>How often</legend><div class="seg3"><label><input type="radio" name="freq" value="Weekly" checked><span>Weekly</span></label><label><input type="radio" name="freq" value="Bi-weekly"><span>Bi-weekly</span></label><label><input type="radio" name="freq" value="One-time"><span>One-time</span></label></div></fieldset>
+<div class="fr2"><label class="fl-l">Your name<input name="name" autocomplete="name" required></label><label class="fl-l">Phone<input name="phone" type="tel" autocomplete="tel" required></label></div>
+<div class="fr2"><label class="fl-l">Town<select name="town">{towns}</select></label><label class="fl-l">Street address<input name="addr" autocomplete="street-address"></label></div>
+<label class="fl-l">Anything we should know?<textarea name="msg" rows="3" placeholder="Gate code, pets, problem areas…"></textarea></label>
+<div class="rc-sum" aria-live="polite"></div><div class="ctas"><button class="btn call" type="submit">{ic('mail')} Send route card</button><a class="btn ghost" href="tel:{TEL}">{ic('phone')} Call instead</a></div></form></div></section>
+<section class="sec alt"><div class="wrap">{sec_h('Office hours','When to reach us')}<div class="hchart" data-r><ul class="hc">{week}</ul><div class="hc-ax" aria-hidden="true"><span>7a</span><span>12p</span><span>6p</span></div><p class="status" data-status><span class="dot"></span><span class="st-t">Office hours</span></p></div></div></section>
+{cta_band('The solution is simple','Give us a call and let us handle the hard work.')}'''+footer()
+def notfound():
+  return head(f'Page not found | {NAME}','This page could not be found.','404.html')+header('')+f'''<section class="phero nf"><div class="stripes-bg" aria-hidden="true"></div><div class="wrap nf-in"><p class="kick lt"><span class="kd"></span>Error 404</p><h1>This patch didn’t take root.</h1><p class="lead">The page you’re looking for isn’t on the route. Let’s get you back on solid ground.</p><div class="ctas"><a class="btn call" href="index.html">Back to the homepage</a><a class="btn ghost lt" href="services.html">See our services</a></div><div class="nf-sod" aria-hidden="true"><i></i><i></i><i></i><i class="miss"></i><i></i></div></div>{BLADES}</section>'''+footer()

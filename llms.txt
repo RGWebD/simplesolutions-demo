@@ -1,0 +1,39 @@
+# Simple Solutions Lawn Maintenance, Inc.
+> Family-owned residential and commercial lawn care and landscaping company based in Satsuma, Florida, serving Putnam and Flagler Counties since 2013. Founded by John Scarlett (Owner/Operator) and Joanna Scarlett (Office Manager). Free estimates.
+
+- Phone: (386) 559-1174 (John), (386) 503-8096 (Joanna)
+- Email: johnivanscarlett@gmail.com
+- Mailing address: SSLM, Inc., P.O. Box 581, Satsuma, FL 32189
+- Office hours: Monday–Friday 8 AM–5 PM, Saturday 8 AM–12 PM, Sunday closed.
+- Google rating: 5.0 stars from 43 reviews. Facebook: 100% recommend.
+- Standard lawn service includes mowing, string trimming (weed eating), mechanical edging and blowing. Most clients choose weekly service in the peak Florida growing season and bi-weekly in the slower winter months.
+- Payment: Cash, Check (made payable to SSLM, Inc.), Zelle, Debit/Credit Cards through payment link.
+- Service area: Putnam County (Satsuma, Welaka, Palatka, East Palatka, Crescent City, Pomona Park, Interlachen, Florahome) and Flagler County (Palm Coast, Bunnell), Florida.
+- Facebook: https://www.facebook.com/profile.php?id=100057670981952
+
+## Services
+- [Lawn Maintenance](https://rgwebd.github.io/simplesolutions-demo/lawn-maintenance.html): Weekly or bi-weekly mowing, edging, string trimming and blowing, year-round.
+- [Landscape Beds, Mulch & Rock](https://rgwebd.github.io/simplesolutions-demo/landscape-beds.html): Bed care, weed control and fresh mulch, pine straw or decorative rock.
+- [Shrub & Hedge Trimming](https://rgwebd.github.io/simplesolutions-demo/shrub-hedge-trimming.html): Clean, healthy cuts that shape shrubs and hedges of all sizes.
+- [Sod Installation](https://rgwebd.github.io/simplesolutions-demo/sod-installation.html): An instant lawn: ground prep, leveling and fresh turf suited to Florida.
+- [Yard Cleanups](https://rgwebd.github.io/simplesolutions-demo/yard-cleanups.html): A one-time reset for overgrown yards: debris, brush and neglected areas.
+- [Pressure Washing & Fence/Dock Staining](https://rgwebd.github.io/simplesolutions-demo/pressure-washing-staining.html): Driveways, sidewalks and entryways washed; fences and docks stained.
+- [Gutter Cleaning](https://rgwebd.github.io/simplesolutions-demo/gutter-cleaning.html): Leaves, pine needles and debris cleared so rain drains away from your home.
+
+## Pages
+- [Home](https://rgwebd.github.io/simplesolutions-demo/)
+- [Services](https://rgwebd.github.io/simplesolutions-demo/services.html)
+- [Residential](https://rgwebd.github.io/simplesolutions-demo/residential.html)
+- [Commercial](https://rgwebd.github.io/simplesolutions-demo/commercial.html)
+- [Gallery](https://rgwebd.github.io/simplesolutions-demo/gallery.html)
+- [Reviews](https://rgwebd.github.io/simplesolutions-demo/reviews.html)
+- [Areas](https://rgwebd.github.io/simplesolutions-demo/service-areas.html)
+- [About](https://rgwebd.github.io/simplesolutions-demo/about.html)
+- [Contact](https://rgwebd.github.io/simplesolutions-demo/contact.html)
+- [FAQ](https://rgwebd.github.io/simplesolutions-demo/faq.html)
+- [Lawn tips](https://rgwebd.github.io/simplesolutions-demo/tips.html)
+
+## Lawn tips
+- [Sod vs. Seed: Why Sod is the “Simple Solution” for a Lush Lawn](https://rgwebd.github.io/simplesolutions-demo/tips-sod-vs-seed.html)
+- [The Importance of Professional Gutter Cleaning in Florida](https://rgwebd.github.io/simplesolutions-demo/tips-gutter-cleaning.html)
+- [5 Simple Ways to Boost Your Home’s Curb Appeal This Season](https://rgwebd.github.io/simplesolutions-demo/tips-curb-appeal.html)
