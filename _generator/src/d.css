@@ -286,4 +286,5 @@ body{font-size:16.5px}
 .stakes>*,.hangers:not(.wall)>*{scroll-snap-align:start;min-width:0}
 .hangers:not(.wall) .hanger{transform:none}
 .hangers:not(.wall){padding-top:46px}
+.stakes>[data-r],.hangers:not(.wall)>[data-r]{opacity:1;transform:none}
 }
