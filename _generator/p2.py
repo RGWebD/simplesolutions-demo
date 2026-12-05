@@ -49,29 +49,4 @@ def reviews():
 <section class="sec doors"><div class="wrap">{sec_h('Google','From Google reviews')}<div class="hangers wall">{g}</div></div></section>
 <section class="sec doors alt"><div class="wrap">{sec_h('Facebook','Facebook recommendations')}<div class="hangers wall">{f}</div></div></section>
 {cta_band('See why neighbors keep their number handy','Call for a free estimate and get on the route.')}'''+footer()
-def proj(lat,lng): return ((lng+81.98)/0.92*1000,(29.80-lat)/0.46*600)
-def area_map():
-  pins=''
-  for i,(t,(la,ln)) in enumerate(TOWNS.items()):
-    x,y=proj(la,ln); cty='fl' if t in FLAGLER else 'pt'
-    anchor='end' if t in ('Satsuma','Welaka','Palatka') else 'start'
-    dx=-14 if anchor=='end' else 14
-    pins+=f'<g class="pin {cty}" style="--i:{i}"><circle class="pr" cx="{x:.0f}" cy="{y:.0f}" r="18"/><circle class="pc" cx="{x:.0f}" cy="{y:.0f}" r="7"/><text x="{x+dx:.0f}" y="{y+5:.0f}" text-anchor="{anchor}">{t}</text></g>'
-  river=[(29.33,-81.62),(29.40,-81.64),(29.47,-81.675),(29.53,-81.668),(29.58,-81.66),(29.63,-81.64),(29.66,-81.615),(29.72,-81.60),(29.80,-81.58)]
-  rp='M'+' L'.join(f'{proj(a,b)[0]:.0f} {proj(a,b)[1]:.0f}' for a,b in river)
-  lake=[(29.42,-81.505),(29.47,-81.49),(29.53,-81.47),(29.58,-81.46),(29.60,-81.47),(29.55,-81.49),(29.49,-81.51),(29.43,-81.52)]
-  lp='M'+' L'.join(f'{proj(a,b)[0]:.0f} {proj(a,b)[1]:.0f}' for a,b in lake)+'Z'
-  coast=[(29.80,-81.26),(29.70,-81.22),(29.60,-81.18),(29.50,-81.14),(29.40,-81.11),(29.33,-81.09)]
-  cp='M'+' L'.join(f'{proj(a,b)[0]:.0f} {proj(a,b)[1]:.0f}' for a,b in coast)+' L1000 600 L1000 0Z'
-  cx,_=proj(29.5,-81.44)
-  return f'''<figure class="amap" data-r><svg viewBox="0 0 1000 600" role="img" aria-label="Stylized map of the Simple Solutions service area in Putnam and Flagler Counties, Florida, with {len(TOWNS)} towns marked"><defs><pattern id="mstripe" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><rect width="20" height="40" fill="rgba(255,255,255,.035)"/></pattern></defs>
-<rect width="1000" height="600" fill="url(#mstripe)"/><path class="ocean" d="{cp}"/><text class="lbl-o" x="945" y="560">Atlantic</text><path class="river" d="{rp}"/><path class="lake" d="{lp}"/><text class="lbl-r" x="{proj(29.42,-81.70)[0]:.0f}" y="{proj(29.42,-81.70)[1]:.0f}">St. Johns River</text>
-<line class="cline" x1="{cx:.0f}" y1="20" x2="{cx:.0f}" y2="580"/><text class="lbl-c" x="{cx-20:.0f}" y="44" text-anchor="end">PUTNAM COUNTY</text><text class="lbl-c" x="{cx+20:.0f}" y="44">FLAGLER COUNTY</text>{pins}</svg><figcaption>Stylized map · approximate positions, not to scale</figcaption></figure>'''
-def areas():
-  sch=[biz_schema(),crumbs_schema([('Service areas','service-areas.html')])]
-  pt=''.join(f'<li>{ic("pin")}<b>Lawn services in {t}, FL</b></li>' for t in PUTNAM)
-  fl=''.join(f'<li>{ic("pin")}<b>Lawn services in {t}, FL</b></li>' for t in FLAGLER)+f'<li>{ic("pin")}<b>Lawn services across Flagler County, FL</b></li>'
-  return head(f'Service Areas: Putnam & Flagler Counties, FL | {NAME}','Lawn care and property maintenance in Satsuma, Welaka, Palatka, East Palatka, Crescent City, Pomona Park, Interlachen, Florahome, Palm Coast, Bunnell and across Putnam and Flagler Counties, FL.','service-areas.html',sch)+header('service-areas.html')+phero('On the route','Service areas','Reliable property maintenance across Northeast Florida.',[('fb-dock-lawn','Riverfront lawn · on the route'),('s-lawn35','Lakefront lawn · weekly service')],'SERVICE AREAS',crumbs=[('Service areas',None)])+f'''
-<section class="sec dark"><div class="stripes-bg" aria-hidden="true"></div><div class="wrap">{sec_h('Where we mow','Putnam &amp; Flagler Counties','We are proud to be a staple in the Putnam County community, providing reliable maintenance for properties of all sizes. We also serve Flagler County.','lt')}{area_map()}</div></section>
-<section class="sec"><div class="wrap ar-g"><div data-r><h2>Putnam County</h2><ul class="arl">{pt}</ul></div><div data-r><h2>Flagler County</h2><ul class="arl">{fl}</ul></div></div><div class="wrap narrow"><p class="ar-note" data-r>Not sure if you’re on the route? Call John at <a href="tel:{TEL}">{PHONE}</a> or Joanna at <a href="tel:{TEL2}">{PHONE2}</a>.</p></div></section>
-{cta_band('In Putnam or Flagler County?','We serve residential and commercial properties throughout both counties.')}'''+footer()
+from areas_pages import *

@@ -18,10 +18,11 @@ addEventListener('scroll',onS,{passive:true});onS();
 const bg=$('.burger'),mn=$('#mnav');
 bg&&bg.addEventListener('click',()=>{const o=bg.getAttribute('aria-expanded')==='true';bg.setAttribute('aria-expanded',!o);mn.hidden=o;bg.setAttribute('aria-label',o?'Open menu':'Close menu')});
 $$('.acc').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);b.nextElementSibling.hidden=o}));
-const dd=$('.nv-dd'),ddb=$('.dd-btn');
-if(dd){ddb.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');ddb.setAttribute('aria-expanded',o)});
- document.addEventListener('click',e=>{if(!dd.contains(e.target)){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}});
- dd.addEventListener('keydown',e=>{if(e.key==='Escape'){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false');ddb.focus()}})}
+$$('.nv-dd').forEach(dd=>{const ddb=$('.dd-btn',dd);if(!ddb)return;
+ ddb.addEventListener('click',e=>{e.stopPropagation();$$('.nv-dd').forEach(x=>{if(x!==dd){x.classList.remove('open');const b=$('.dd-btn',x);b&&b.setAttribute('aria-expanded','false')}});
+  const o=dd.classList.toggle('open');ddb.setAttribute('aria-expanded',o)});
+ dd.addEventListener('keydown',e=>{if(e.key==='Escape'){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false');ddb.focus()}})});
+document.addEventListener('click',e=>{$$('.nv-dd').forEach(dd=>{if(!dd.contains(e.target)){dd.classList.remove('open');const b=$('.dd-btn',dd);b&&b.setAttribute('aria-expanded','false')}})});
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('[data-r]').forEach(el=>RM?el.classList.add('in'):io.observe(el));
@@ -72,6 +73,7 @@ if(gal){const items=$$('.gi',gal);$$('.chip').forEach(c=>c.addEventListener('cli
 const rc=$('#route');
 if(rc){const q=new URLSearchParams(location.search);const sv=q.get('service');if(sv){const c=$(`input[data-slug="${sv}"]`,rc);c&&(c.checked=true)}
  if(q.get('type')==='commercial'){const c=$('input[value="Commercial / HOA"]',rc);c&&(c.checked=true)}
+ const tn=q.get('town');if(tn){const sel=$('select[name=town]',rc);if(sel){const opt=[...sel.options].find(o=>o.value.toLowerCase()===tn.toLowerCase());if(opt)sel.value=opt.value}}
  const sum=$('.rc-sum',rc);
  const build=()=>{const fd=new FormData(rc);const svc=fd.getAll('svc');return{fd,svc,txt:`${fd.get('type')} · ${svc.length?svc.join(', '):'services not picked yet'} · ${fd.get('freq')}${fd.get('town')?' · '+fd.get('town'):''}`}};
  const upd=()=>{sum.textContent='Route card: '+build().txt};rc.addEventListener('change',upd);upd();rc._build=build;

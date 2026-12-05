@@ -9,9 +9,10 @@ def about():
 <section class="sec"><div class="wrap ab-g"><figure class="ab-sign" data-r>{img('fb-sign',sizes='(max-width:800px) 92vw, 560px')}<figcaption>The sign on our trailer says it all.</figcaption></figure><div data-r><p class="kick"><span class="kd"></span>How we work</p><h2>The simple way to pay</h2><p>Paying for your service is as easy as the rest of it.</p><ul class="pay">{pay}</ul><p>Checks go to our mailing address:<br><b>{'<br>'.join(MAIL_ADDR)}</b></p></div></div></section>
 {cta_band('Let us handle the hard work','Call John or Joanna for a free, no-obligation quote.')}'''+footer()
 def faq():
+  area_links=' '.join(f'<a href="service-areas/{a[0]}.html">{a[1]}</a>' for a in AREAS)
   sch=[biz_schema(),crumbs_schema([('FAQ','faq.html')]),faq_schema(FAQ)]
   return head(f'Frequently Asked Questions | {NAME}','Answers about service areas, scheduling, what a standard lawn visit includes, cleanups, flower beds, commercial and HOA service, estimates and payment at Simple Solutions Lawn Maintenance.','faq.html',sch)+header('faq.html')+phero('Questions, answered','Frequently asked questions','Everything people usually ask before getting on the route.',[('s-path','Large lawn · mowed &amp; edged'.replace('&amp;','&'))],'FAQ',crumbs=[('FAQ',None)])+f'''
-<section class="sec"><div class="wrap narrow">{faq_list(FAQ)}</div></section>{cta_band('Still have a question?','Call John or Joanna. Getting a quote is simple and free.')}'''+footer()
+<section class="sec"><div class="wrap narrow">{faq_list(FAQ)}<p class="ar-note area-links" data-r>On the route: {area_links}</p></div></section>{cta_band('Still have a question?','Call John or Joanna. Getting a quote is simple and free.')}'''+footer()
 def tips():
   sch=[biz_schema(),crumbs_schema([('Lawn tips','tips.html')])]
   posts=''.join(f'<a class="tip" href="tips-{p["slug"]}.html" data-r>{img(p["img"],sizes="(max-width:700px) 90vw, 380px")}<span class="tip-k">April 2026</span><h3>{p["title"]}</h3><p>{p["dek"]}</p></a>' for p in POSTS)
@@ -33,7 +34,7 @@ def post(p):
 def contact():
   sch=[biz_schema(),crumbs_schema([('Contact','contact.html')])]
   svcs=''.join(f'<label class="ck"><input type="checkbox" name="svc" value="{s["name"]}" data-slug="{s["slug"]}"><span>{ic(s["icon"])}{s["name"]}</span></label>' for s in SVC)
-  towns=''.join(f'<option>{t}</option>' for t in PUTNAM+FLAGLER)+'<option>Other (Putnam or Flagler County)</option>'
+  towns=''.join(f'<option>{a[1]}</option>' for a in AREAS)+'<option>Other (Putnam or Flagler County)</option>'
   week=''
   for i,(d,h) in enumerate(HOURS):
     if h=='Closed': week+=f'<li class="hc-d closed" data-dow="{(i+1)%7}"><b>{d[:3]}</b><span class="hc-bar"></span><small>Closed</small></li>'

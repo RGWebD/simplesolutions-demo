@@ -34,7 +34,7 @@ def home():
 <div class="meter" data-r><p class="meter-k">{ic('clock')} Hour meter</p>{odo('5.0','Google rating','5.0 out of 5')}{odo(str(RCOUNT),'Google reviews')}{odo('2013','Family-owned since')}{odo('2','Counties served')}</div></div></section>
 <section class="sec doors"><div class="wrap">{sec_h('Left on the door','What neighbors say','5.0 stars across 43 Google reviews.')}<div class="hangers">{hang}</div><p class="ctr"><a class="btn ghost" href="reviews.html">Read all reviews {ic('arrow')}</a></p></div></section>
 <section class="sec route-t"><div class="wrap rt-g"><div class="rt-tx" data-r><p class="kick"><span class="kd"></span>On the route</p><h2>Putnam &amp; Flagler Counties</h2><p>We are proud to be a staple in the Putnam County community, providing reliable maintenance for properties of all sizes, and we also serve Flagler County.</p>
-<ul class="towns">{''.join(f'<li>{t}</li>' for t in PUTNAM+FLAGLER)}</ul><a class="btn" href="service-areas.html">See service areas {ic('arrow')}</a></div><div class="rt-card" data-r>{img('fb-sign',sizes='(max-width:800px) 92vw, 520px')}<p class="rt-cap">Look for the trailer: commercial &amp; residential, free estimates.</p></div></div></section>
+<ul class="towns">{''.join(f'<li><a href="service-areas/{area_slug(t)}.html">{t}</a></li>' for t in PUTNAM+FLAGLER)}</ul><a class="btn" href="service-areas.html">See service areas {ic('arrow')}</a></div><div class="rt-card" data-r>{img('fb-sign',sizes='(max-width:800px) 92vw, 520px')}<p class="rt-cap">Look for the trailer: commercial &amp; residential, free estimates.</p></div></div></section>
 {cta_band('Ready for a lawn you don’t have to think about?','Free estimates. Call John or Joanna Scarlett directly, and let us handle the hard work.')}'''+footer()
 
 def services():
@@ -50,7 +50,7 @@ def services():
 def svc_page(s):
   sib=[x for x in SVC if x is not s]
   qs=[(q,FAQD[q]) for q in s['faqs']]
-  sch=[biz_schema(),crumbs_schema([('Services','services.html'),(s['name'],s['slug']+'.html')]),{"@context":"https://schema.org","@type":"Service","name":s['name'],"serviceType":s['name'],"description":s['intro'][0],"provider":{"@id":BASE+"#business"},"areaServed":["Putnam County, FL","Flagler County, FL"],"url":BASE+s['slug']+'.html'}]
+  sch=[biz_schema(),crumbs_schema([('Services','services.html'),(s['name'],s['slug']+'.html')]),{"@context":"https://schema.org","@type":"Service","name":s['name'],"serviceType":s['name'],"description":s['intro'][0],"provider":{"@id":BASE+"#business"},"areaServed":[{"@type":"AdministrativeArea","name":"Putnam County, FL"},{"@type":"AdministrativeArea","name":"Flagler County, FL"}]+[{"@type":"City","name":f"{x}, FL"} for x in PUTNAM+FLAGLER],"url":BASE+s['slug']+'.html'}]
   if qs: sch.append(faq_schema(qs))
   photos=[s['hero']]+s['photos'][:2]
   slides=[(k,PHOTOS[k][1].split(' with ')[0]) for k in photos]
@@ -74,7 +74,8 @@ def svc_page(s):
   revs=f'<section class="sec doors"><div class="wrap">{sec_h("Left on the door","What customers say")}<div class="hangers">{revs}</div></div></section>' if revs else ''
   faqh=f'<section class="sec"><div class="wrap narrow">{sec_h("Questions","Good to know")}{faq_list(qs)}</div></section>' if qs else ''
   sibs=''.join(f'<a class="sib" href="{x["slug"]}.html">{ic(x["icon"])}<span>{x["name"]}</span></a>' for x in sib)
+  chips=''.join(f'<a href="service-areas/{area_slug(t)}.html">{t}</a>' for t in PUTNAM+FLAGLER)
   return head(f'{s["name"]} in Putnam & Flagler Counties, FL | {NAME}',f'{s["short"]} {NAME} serves Satsuma, Palatka, Crescent City, Palm Coast, Bunnell and nearby. Free estimates: {PHONE}.',s['slug']+'.html',sch,og=isrc(s['hero'],1))+header('services.html')+phero(s['tag'].title(),s['name'],s['short'],slides,s['tag'],crumbs=[('Services','services.html'),(s['name'],None)])+f'''
 <section class="sec"><div class="wrap svc-g"><div class="svc-tx" data-r><p class="kick"><span class="kd"></span>The service</p><h2>{s['name']}</h2>{intro}{post}</div><aside class="svc-card" data-r><h3>{ic(s['icon'])} What’s included</h3><ul class="ticks">{inc}</ul><a class="btn call" href="tel:{TEL}">{ic('phone')} {PHONE}</a><a class="btn ghost" href="contact.html?service={s['slug']}">Free estimate</a><p class="svc-pay">Cash, check, Zelle or card</p></aside></div>{strip and f'<div class="wrap">{strip}</div>'}</section>
-{season}{bas}{revs}{faqh}<section class="sec alt"><div class="wrap">{sec_h('More services','Pick another patch')}<div class="sibs">{sibs}</div></div></section>
+{season}{bas}{revs}{faqh}<section class="sec"><div class="wrap">{sec_h('On the route','Serving Putnam &amp; Flagler Counties')}<div class="towns">{chips}</div></div></section><section class="sec alt"><div class="wrap">{sec_h('More services','Pick another patch')}<div class="sibs">{sibs}</div></div></section>
 {cta_band(s['cta'][0],s['cta'][1])}'''+footer()

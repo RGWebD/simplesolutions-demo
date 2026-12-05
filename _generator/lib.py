@@ -67,16 +67,33 @@ def head(title,desc,path,schema=None,og='assets/og.jpg'):
 <link rel="stylesheet" href="assets/styles.css">{sc}</head>'''
 def header(cur):
   dd=''.join(f'<a href="{s["slug"]}.html">{ic(s["icon"])}<span><b>{s["name"]}</b><small>{s["short"]}</small></span></a>' for s in SVC)
+  ad_pt=''.join(f'<a href="service-areas/{a[0]}.html"><span><b>{a[1]}</b><small>{a[2]} County</small></span></a>' for a in AREAS if a[2]=='Putnam')
+  ad_fl=''.join(f'<a href="service-areas/{a[0]}.html"><span><b>{a[1]}</b><small>{a[2]} County</small></span></a>' for a in AREAS if a[2]=='Flagler')
   links=''
+  area_on=cur=='service-areas.html' or (cur or '').startswith('service-areas/')
   for f,n in NAV[1:]:
-    on=' aria-current="page"' if f==cur else ''
+    on=' aria-current="page"' if (f==cur or (f=='service-areas.html' and area_on)) else ''
     if f=='services.html':
-      links+=f'''<div class="nv-dd"><a href="services.html"{on}>Services</a><button class="dd-btn" aria-expanded="false" aria-controls="ddp" aria-label="Show services">{ic('chev')}</button>
-<div class="dd-panel" id="ddp"><div class="dd-grid">{dd}</div><div class="dd-foot"><a href="services.html">All services</a><a href="faq.html">FAQ</a><a href="tips.html">Lawn tips</a></div></div></div>'''
+      links+=('<div class="nv-dd"><a href="services.html"'+on+'>Services</a>'+
+        '<button class="dd-btn" aria-expanded="false" aria-controls="ddp" aria-label="Show services">'+ic('chev')+'</button>'+
+        '<div class="dd-panel" id="ddp"><div class="dd-grid">'+dd+'</div>'+
+        '<div class="dd-foot"><a href="services.html">All services</a><a href="faq.html">FAQ</a><a href="tips.html">Lawn tips</a></div></div></div>')
+    elif f=='service-areas.html':
+      links+=('<div class="nv-dd areas"><a href="service-areas.html"'+on+'>Areas</a>'+
+        '<button class="dd-btn" aria-expanded="false" aria-controls="dda" aria-label="Show service areas">'+ic('chev')+'</button>'+
+        '<div class="dd-panel slim" id="dda"><div class="dd-cols"><div><p class="dd-h">Putnam County</p>'+ad_pt+'</div>'+
+        '<div><p class="dd-h">Flagler County</p>'+ad_fl+'</div></div>'+
+        '<div class="dd-foot"><a href="service-areas.html">All service areas</a><a href="contact.html">Free estimate</a></div></div></div>')
     elif f=='contact.html': continue
     else: links+=f'<a href="{f}"{on}>{n}</a>'
   macc=''.join(f'<a href="{s["slug"]}.html">{s["name"]}</a>' for s in SVC)
-  mlinks=f'<a href="index.html">Home</a><button class="acc" aria-expanded="false">Services {ic("chev")}</button><div class="acc-p" hidden><a href="services.html">All services</a>{macc}</div>'+''.join(f'<a href="{f}">{n}</a>' for f,n in NAV[2:])+'<a href="faq.html">FAQ</a><a href="tips.html">Lawn tips</a>'
+  marea=''.join(f'<a href="service-areas/{a[0]}.html">{a[1]}</a>' for a in AREAS)
+  mrest=''.join(f'<a href="{f}">{n}</a>' for f,n in NAV[2:] if f!='service-areas.html')
+  mlinks=('<a href="index.html">Home</a><button class="acc" aria-expanded="false">Services '+ic('chev')+'</button>'+
+    '<div class="acc-p" hidden><a href="services.html">All services</a>'+macc+'</div>'+
+    '<button class="acc" aria-expanded="false">Service areas '+ic('chev')+'</button>'+
+    '<div class="acc-p" hidden><a href="service-areas.html">All service areas</a>'+marea+'</div>'+mrest+
+    '<a href="faq.html">FAQ</a><a href="tips.html">Lawn tips</a>')
   return f'''<body><a class="skip" href="#main">Skip to content</a>
 <div class="mowbar" aria-hidden="true"><div class="mb-cut"></div><div class="mb-mower">{ic('mower')}</div></div>
 <header class="hdr"><div class="hdr-in"><a class="brand" href="index.html" aria-label="{NAME} home">{emblem('h')}<span class="bw"><b>Simple Solutions</b><small>Lawn Maintenance, Inc.</small></span></a>
@@ -123,11 +140,11 @@ def sign(slides,label='STANDARD SERVICE INCLUDES',lines=('Edging · Mowing · We
   pl=f'<div class="sg-plate">{plate}</div>' if plate else ''
   return f'''<div class="trailer {cls}" role="region" aria-roledescription="carousel" aria-label="Job photos"><div class="tr-mesh" aria-hidden="true"></div><div class="tr-rail t" aria-hidden="true"></div>
 <div class="sg"><div class="sg-win">{sl}<div class="sg-wipe" aria-hidden="true"></div></div>{ctr}<div class="sg-foot"><b>{label}</b>{ln}</div>{pl}</div><div class="tr-rail b" aria-hidden="true"></div></div>'''
-def phero(kicker,h1,lead,photo,plate,cap=None,crumbs=None,cta=True,extra=''):
+def phero(kicker,h1,lead,photo,plate,cap=None,crumbs=None,cta=True,extra='',est='contact.html'):
   cr=''
   if crumbs:
     cr='<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>'+''.join(f'<span>/</span><a href="{u}">{E(n)}</a>' if u else f'<span>/</span><span aria-current="page">{E(n)}</span>' for n,u in crumbs)+'</nav>'
-  c=f'<div class="ctas"><a class="btn call" href="tel:{TEL}">{ic("phone")} Call {PHONE}</a><a class="btn ghost lt" href="contact.html">Get a free estimate</a></div>' if cta else ''
+  c=f'<div class="ctas"><a class="btn call" href="tel:{TEL}">{ic("phone")} Call {PHONE}</a><a class="btn ghost lt" href="{est}">Get a free estimate</a></div>' if cta else ''
   slides=photo if isinstance(photo,list) else [(photo,cap or PHOTOS[photo][1])]
   return f'''<section class="phero"><div class="stripes-bg" aria-hidden="true"></div><div class="wrap ph-g"><div class="ph-tx">{cr}<p class="kick lt"><span class="kd"></span>{kicker}</p><h1>{h1}</h1><p class="lead">{lead}</p>{c}{extra}</div>
 <div class="ph-prop">{sign(slides,label=plate,lines=(),cls='mini')}</div></div>{BLADES}</section>'''
@@ -136,13 +153,14 @@ def cta_band(title,sub,word='FRESH CUT'):
 <div class="ctas"><a class="btn call xl" href="tel:{TEL}">{ic('phone')} Call John · {PHONE}</a><a class="btn ghost lt xl" href="tel:{TEL2}">Call Joanna · {PHONE2}</a></div><p class="ctab-s">Free estimates · Mon–Fri 8–5 · Sat 8–12</p></div></section>'''
 def footer():
   svc=''.join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SVC)
-  pages=''.join(f'<li><a href="{f}">{n}</a></li>' for f,n in [('index.html','Home'),('services.html','All services'),('residential.html','Residential'),('commercial.html','Commercial'),('gallery.html','Gallery'),('reviews.html','Reviews'),('service-areas.html','Service areas'),('about.html','About'),('faq.html','FAQ'),('tips.html','Lawn tips'),('contact.html','Contact')])
+  areas='<li><a href="service-areas.html">All service areas</a></li>'+''.join(f'<li><a href="service-areas/{a[0]}.html">{a[1]}</a></li>' for a in AREAS)
+  pages=''.join(f'<li><a href="{f}">{n}</a></li>' for f,n in [('index.html','Home'),('residential.html','Residential'),('commercial.html','Commercial'),('gallery.html','Gallery'),('reviews.html','Reviews'),('about.html','About'),('faq.html','FAQ'),('tips.html','Lawn tips'),('contact.html','Contact')])
   hrs=''.join(f'<li><span>{d[:3]}</span><span>{h}</span></li>' for d,h in HOURS)
   return f'''</main><footer class="ftr">{BLADES.replace('class="blades"','class="blades ft"')}<div class="wrap ft-g">
 <div class="ft-b"><a class="brand lg" href="index.html">{emblem('f')}<span class="bw"><b>Simple Solutions</b><small>Lawn Maintenance, Inc.</small></span></a><p>A family-owned company providing reliable, quality lawn services in Putnam and Flagler Counties for over 10 years.</p>
 <p class="ft-c"><a href="tel:{TEL}">{ic('phone')} {PHONE} · John</a><a href="tel:{TEL2}">{ic('phone')} {PHONE2} · Joanna</a><a href="mailto:{EMAIL}">{ic('mail')} {EMAIL}</a><span>{ic('pin')} Mailing: {', '.join(MAIL_ADDR)}</span></p>
 <p class="ft-s"><a href="{FB}" rel="noopener" target="_blank">{ic('fb')} Facebook</a><a href="{GMAPS}" rel="noopener" target="_blank">{ic('star')} Google reviews</a></p></div>
-<div><h3>Services</h3><ul>{svc}</ul></div><div><h3>Pages</h3><ul>{pages}</ul></div><div><h3>Hours</h3><ul class="ft-h">{hrs}</ul><p class="status" data-status><span class="dot"></span><span class="st-t">Office hours</span></p></div></div>
+<div><h3>Services</h3><ul>{svc}</ul></div><div><h3>Service areas</h3><ul class="ft-areas">{areas}</ul></div><div><h3>Pages</h3><ul>{pages}</ul><h3>Hours</h3><ul class="ft-h">{hrs}</ul><p class="status" data-status><span class="dot"></span><span class="st-t">Office hours</span></p></div></div>
 <div class="wrap ft-bot"><p>© 2026 {LEGAL} · Serving Putnam &amp; Flagler Counties, Florida</p><p class="egg-hint">psst… type <kbd>m</kbd><kbd>o</kbd><kbd>w</kbd></p></div></footer>
 <div class="mbar"><a class="btn call" href="tel:{TEL}">{ic('phone')} Call</a><a class="btn ghost lt" href="contact.html">Free estimate</a></div>
 <div class="demo" role="note">Design preview by <b>RGWebD</b><button aria-label="Dismiss preview note">×</button></div>

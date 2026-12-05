@@ -74,7 +74,8 @@
 .rt-g{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .rt-g>*{min-width:0}
 .towns{list-style:none;padding:0;margin:20px 0 28px;display:flex;flex-wrap:wrap;gap:8px}
-.towns li{padding:7px 14px;border-radius:30px;background:var(--paper);border:1.5px solid #d8cfae;font:600 14.5px var(--fb)}
+.towns li,.towns a{padding:7px 14px;border-radius:30px;background:var(--paper);border:1.5px solid #d8cfae;font:600 14.5px var(--fb);color:inherit;text-decoration:none;display:inline-block}
+.towns a:hover{border-color:var(--leaf);color:var(--turf2);background:#eef6e2}
 .rt-card{background:var(--turf);padding:14px;border-radius:20px;transform:rotate(1.5deg);box-shadow:var(--shadow)}
 .rt-card img{border-radius:12px}
 .rt-cap{color:#cfe0c4;margin:12px 6px 4px;font-size:15px}

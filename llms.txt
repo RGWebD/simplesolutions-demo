@@ -33,6 +33,20 @@
 - [FAQ](https://rgwebd.github.io/simplesolutions-demo/faq.html)
 - [Lawn tips](https://rgwebd.github.io/simplesolutions-demo/tips.html)
 
+## Service areas
+- [Lawn services in Satsuma, FL](https://rgwebd.github.io/simplesolutions-demo/service-areas/satsuma.html)
+- [Lawn services in Welaka, FL](https://rgwebd.github.io/simplesolutions-demo/service-areas/welaka.html)
+- [Lawn services in Palatka, FL](https://rgwebd.github.io/simplesolutions-demo/service-areas/palatka.html)
+- [Lawn services in East Palatka, FL](https://rgwebd.github.io/simplesolutions-demo/service-areas/east-palatka.html)
+- [Lawn services in Crescent City, FL](https://rgwebd.github.io/simplesolutions-demo/service-areas/crescent-city.html)
+- [Lawn services in Pomona Park, FL](https://rgwebd.github.io/simplesolutions-demo/service-areas/pomona-park.html)
+- [Lawn services in Interlachen, FL](https://rgwebd.github.io/simplesolutions-demo/service-areas/interlachen.html)
+- [Lawn services in Florahome, FL](https://rgwebd.github.io/simplesolutions-demo/service-areas/florahome.html)
+- [Lawn services in Putnam County, FL](https://rgwebd.github.io/simplesolutions-demo/service-areas/putnam-county.html)
+- [Lawn services in Palm Coast, FL](https://rgwebd.github.io/simplesolutions-demo/service-areas/palm-coast.html)
+- [Lawn services in Bunnell, FL](https://rgwebd.github.io/simplesolutions-demo/service-areas/bunnell.html)
+- [Lawn services in Flagler County, FL](https://rgwebd.github.io/simplesolutions-demo/service-areas/flagler-county.html)
+
 ## Lawn tips
 - [Sod vs. Seed: Why Sod is the “Simple Solution” for a Lush Lawn](https://rgwebd.github.io/simplesolutions-demo/tips-sod-vs-seed.html)
 - [The Importance of Professional Gutter Cleaning in Florida](https://rgwebd.github.io/simplesolutions-demo/tips-gutter-cleaning.html)

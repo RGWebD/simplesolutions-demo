@@ -104,3 +104,118 @@ POSTS=[
 ]
 BA={'ba-sod':('Sod installation','Bare dirt to green lawn, same day'),'ba-rock':('Rock bed','Weedy strip to edged decorative rock'),'ba-yard':('Yard cleanup','Stump-torn yard cleaned and mowed'),'ba-lot':('Lot cleanup','Overgrown lot cut down'),'ba-brush':('Brush clearing','Property line cleared'),'ba-hedge':('Hedge trimming','Overgrown shrubs shaped into a hedge'),'ba-bed':('Bed planting','New bed planted and mulched'),'ba-dock':('Dock staining','Weathered dock stained')}
 GCATS=[('lawn','Standard service'),('cleanup','Clean ups'),('beds','Landscaping & mulch'),('shrubs','Shrubs & hedges'),('wash','Pressure washing & wood sealer'),('hard','Pavers & projects'),('comm','Commercial'),('gear','On the trailer')]
+
+def area_slug(n):
+  return n.lower().replace(' ','-')
+AREAS=[
+ # (slug, name, county, kind, photos, nearby, lead, paras)
+ ('satsuma','Satsuma','Putnam','city',
+  [('s-front','Front lawn · weekly service'),('fb-lawn24','Trimmed hedge · on the route'),('s-lawn33','Lakeside lawn · fresh cut')],
+  ['welaka','palatka','pomona-park'],
+  'Family-owned lawn care with a mailing address in Satsuma, FL, serving Putnam and Flagler Counties.',
+  [
+   'Simple Solutions Lawn Maintenance, Inc. is based in Satsuma, Florida. The mailing address is SSLM, Inc., P.O. Box 581, Satsuma, FL 32189. John Scarlett is Owner/Operator and Joanna Scarlett is Office Manager.',
+   'For over 10 years this family-owned team has provided residential and commercial lawn care across Putnam County and into Flagler County. We proudly serve properties throughout both counties, including Satsuma, Welaka, Crescent City, Palatka, Interlachen, Florahome, and Palm Coast.',
+   'A standard visit includes professional mowing, string trimming around obstacles, mechanical edging along driveways and walkways, and blowing clippings off hardscapes. Most clients choose weekly service in the peak Florida growing season and bi-weekly in the slower winter months. Estimates are free.'
+  ]),
+ ('welaka','Welaka','Putnam','city',
+  [('fb-dock-lawn','Riverfront lawn · weekly service'),('fb-river','Dock and lawn · on the water'),('fb-palms-dock','Palms along the water')],
+  ['satsuma','pomona-park','crescent-city'],
+  'Lawn services in Welaka, FL, one of the Putnam County communities we proudly serve.',
+  [
+   'We proudly serve residential and commercial properties throughout Putnam and Flagler Counties, including Satsuma, Welaka, Crescent City, Palatka, Interlachen, Florahome, and Palm Coast.',
+   'Welaka sits on the same Putnam County route as Satsuma, Pomona Park, and Crescent City. We provide reliable maintenance for properties of all sizes, from a standard weekly mow to landscape beds, hedge trimming, sod, yard cleanups, pressure washing, fence and dock staining, and gutter cleaning.',
+   'You don’t need to be home. Leave the gate unlocked and pets safely inside, and we’ll take care of it while you’re at work or running errands. Call John or Joanna for a free estimate.'
+  ]),
+ ('palatka','Palatka','Putnam','city',
+  [('fb-lawn13','Front lawn · weekly service'),('s-lawn34','Open lawn · fresh stripes'),('s-dock2','Dock after staining')],
+  ['east-palatka','satsuma','interlachen'],
+  'Lawn services in Palatka, FL, from a staple in the Putnam County community.',
+  [
+   'We are proud to be a staple in the Putnam County community, providing reliable maintenance for properties of all sizes. Lawn services in Palatka, FL are a core part of that route, alongside Satsuma, Welaka, Crescent City, Interlachen, Florahome, and the rest of the county.',
+   'Growing grass from seed in regions like Palm Coast or Palatka can be a gamble. Florida’s intense sun can dry out new sprouts quickly, and sudden heavy rains can wash away seeds and topsoil before they take root. When a Palatka lawn needs a fresh start, professional sod installation is often the simpler long-term path. From Palatka to Palm Coast, we are your local team for standard lawn service, clean-ups, and more.',
+   'Estimates are free. Call John at (386) 559-1174 or Joanna at (386) 503-8096, or send a route card and we’ll be in touch.'
+  ]),
+ ('east-palatka','East Palatka','Putnam','city',
+  [('s-lawn31','Front lawn · edged walk'),('fb-lawn16','Side yard · fresh cut'),('s-dock1','Dock before staining')],
+  ['palatka','pomona-park','crescent-city'],
+  'Lawn services in East Palatka, FL, on the Putnam County route.',
+  [
+   'Lawn services in East Palatka, FL are part of the Putnam County communities we maintain. We are proud to be a staple in the Putnam County community, providing reliable maintenance for properties of all sizes.',
+   'East Palatka is on the route with Palatka, Pomona Park, and Crescent City. Residential and commercial properties can get the same standard lawn visit — mowing, string trimming, mechanical edging and blowing — plus landscape beds, shrub and hedge trimming, sod installation, yard cleanups, pressure washing, fence and dock staining, and gutter cleaning.',
+   'Getting a quote is simple and free. Call John or Joanna Scarlett, or fill out a route card for East Palatka.'
+  ]),
+ ('crescent-city','Crescent City','Putnam','city',
+  [('s-lawn35','Lakefront lawn · weekly service'),('s-lawn36','Open lawn · fresh cut'),('fb-lawn18','Front bed · mulched')],
+  ['pomona-park','welaka','east-palatka'],
+  'Lawn services in Crescent City, FL, in Putnam County.',
+  [
+   'We proudly serve residential and commercial properties throughout Putnam and Flagler Counties, including Satsuma, Welaka, Crescent City, Palatka, Interlachen, Florahome, and Palm Coast.',
+   'Lawn services in Crescent City, FL cover the same work we provide across the county: a thorough standard visit and the property-maintenance services listed below. We provide reliable maintenance for properties of all sizes.',
+   'Most clients choose weekly service in the peak Florida growing season and bi-weekly in the slower winter months. One-time yard cleanups are available when a property needs a reset. Estimates are free.'
+  ]),
+ ('pomona-park','Pomona Park','Putnam','city',
+  [('fb-lawn22','Front lawn · trimmed shrubs'),('s-lawn32','Front lawn · fresh cut'),('fb-lawn37','Bed and lawn · after mulch')],
+  ['crescent-city','welaka','east-palatka'],
+  'Lawn services in Pomona Park, FL, on the Putnam County route.',
+  [
+   'Lawn services in Pomona Park, FL sit on the Putnam County route with Palatka, Crescent City, East Palatka, and Welaka. We are proud to be a staple in the Putnam County community, providing reliable maintenance for properties of all sizes.',
+   'Homeowners and businesses in Pomona Park can schedule residential or commercial service: standard lawn maintenance, landscape beds with mulch, pine straw or decorative rock, shrub and hedge trimming, sod installation, yard cleanups, pressure washing, fence and dock staining, and gutter cleaning.',
+   'Call John or Joanna for a free estimate, or send a route card for a Pomona Park property.'
+  ]),
+ ('interlachen','Interlachen','Putnam','city',
+  [('fb-lawn26','Front lawn · weekly service'),('s-lawn30','Wide lawn · fresh stripes'),('fb-lawn117','Hedge and lawn · sheared')],
+  ['florahome','palatka','satsuma'],
+  'Lawn services in Interlachen, FL, one of the Putnam County communities we proudly serve.',
+  [
+   'We proudly serve residential and commercial properties throughout Putnam and Flagler Counties, including Satsuma, Welaka, Crescent City, Palatka, Interlachen, Florahome, and Palm Coast.',
+   'Lawn services in Interlachen, FL include the standard visit — mowing, string trimming, mechanical edging and blowing — and the full list of property services we offer across Putnam County. Interlachen is on the western side of the route, near Florahome and Palatka.',
+   'You don’t need to be home for a scheduled visit. Estimates are free. Call John at (386) 559-1174 or Joanna at (386) 503-8096.'
+  ]),
+ ('florahome','Florahome','Putnam','city',
+  [('fb-lawn56','Front lawn · crisp edges'),('fb-lawn103','Yard · after cleanup'),('fb-lawn104','Bed edge · fresh mulch')],
+  ['interlachen','palatka'],
+  'Lawn services in Florahome, FL, one of the Putnam County communities we proudly serve.',
+  [
+   'We proudly serve residential and commercial properties throughout Putnam and Flagler Counties, including Satsuma, Welaka, Crescent City, Palatka, Interlachen, Florahome, and Palm Coast.',
+   'Lawn services in Florahome, FL are part of that Putnam County coverage. We provide reliable maintenance for properties of all sizes, from weekly mowing to beds, hedges, sod, cleanups, pressure washing, staining and gutter cleaning.',
+   'Getting a quote is simple and free. Send a route card for a Florahome property, or call John or Joanna Scarlett directly.'
+  ]),
+ ('putnam-county','Putnam County','Putnam','county',
+  [('s-lawn35','Lakefront lawn · weekly service'),('fb-lawn13','Front lawn · on the route'),('fb-dock-lawn','Riverfront lawn · property care')],
+  ['satsuma','palatka','welaka','crescent-city','east-palatka','pomona-park','interlachen','florahome'],
+  'Reliable property maintenance across Putnam County, Florida.',
+  [
+   'We are proud to be a staple in the Putnam County community, providing reliable maintenance for properties of all sizes. Lawn services run through Satsuma, Welaka, Palatka, East Palatka, Crescent City, Pomona Park, Interlachen, and Florahome.',
+   'We proudly serve residential and commercial properties throughout Putnam and Flagler Counties. A standard visit is thorough: professional mowing, string trimming around obstacles, mechanical edging, and blowing clippings off hardscapes. We also handle landscape beds, shrub and hedge trimming, sod installation, yard cleanups, pressure washing, fence and dock staining, and gutter cleaning.',
+   'The company is family-owned and based in Satsuma, with a mailing address at P.O. Box 581, Satsuma, FL 32189. For over 10 years, John and Joanna Scarlett have offered free estimates and a reliable alternative to services that fail to show up or meet your standards.'
+  ]),
+ ('palm-coast','Palm Coast','Flagler','city',
+  [('fb-lawn132','Front lawn · weekly service'),('s-comm1','Office building · lawn and beds'),('fb-lawn133','Wide lawn · fresh cut')],
+  ['bunnell','flagler-county'],
+  'Lawn services in Palm Coast, FL. We also serve Flagler County.',
+  [
+   'We also serve Flagler County. Lawn services in Palm Coast, FL are listed alongside Bunnell and Flagler County as a whole. We proudly serve residential and commercial properties throughout Putnam and Flagler Counties, including Satsuma, Welaka, Crescent City, Palatka, Interlachen, Florahome, and Palm Coast.',
+   'Growing grass from seed in regions like Palm Coast or Palatka can be a gamble. Florida’s intense sun can dry out new sprouts quickly, and heavy rains can wash seed away before it takes root. From Palatka to Palm Coast, we are your local team for standard lawn service, clean-ups, sod, and more.',
+   'Commercial properties, including retail centers, office complexes, and common areas for homeowners associations, are welcome. Estimates are free. Call John or Joanna, or send a route card for a Palm Coast property.'
+  ]),
+ ('bunnell','Bunnell','Flagler','city',
+  [('s-comm2','Commercial beds · fresh mulch'),('fb-lawn31','Front lawn · weekly service'),('fb-lawn32','Side lawn · edged')],
+  ['palm-coast','flagler-county'],
+  'Lawn services in Bunnell, FL, on the Flagler County route.',
+  [
+   'We also serve Flagler County. Lawn services in Bunnell, FL are listed with Palm Coast and Flagler County on our route.',
+   'Residential and commercial properties in Bunnell can get the same thorough standard visit we provide across Northeast Florida — mowing, string trimming, mechanical edging and blowing — plus beds, hedges, sod, yard cleanups, pressure washing, fence and dock staining, and gutter cleaning.',
+   'Getting a quote is simple and free. Call John at (386) 559-1174 or Joanna at (386) 503-8096, or send a route card for a Bunnell property.'
+  ]),
+ ('flagler-county','Flagler County','Flagler','county',
+  [('fb-lawn132','Front lawn · on the route'),('s-comm1','Commercial lawn · Flagler County'),('s-comm2','Commercial beds · fresh mulch')],
+  ['palm-coast','bunnell'],
+  'Lawn services in Flagler County, FL, including Palm Coast and Bunnell.',
+  [
+   'We also serve Flagler County. Lawn services in Palm Coast, FL, lawn services in Bunnell, FL, and lawn services in Flagler County, FL are all part of the route.',
+   'We proudly serve residential and commercial properties throughout Putnam and Flagler Counties, including Palm Coast. The same standard lawn visit and property-maintenance services we provide in Putnam County are available here: mowing, string trimming, mechanical edging, blowing, landscape beds, shrub and hedge trimming, sod installation, yard cleanups, pressure washing, fence and dock staining, and gutter cleaning.',
+   'From Palatka to Palm Coast, we are your local team. Estimates are free. Call John or Joanna Scarlett, or send a route card.'
+  ]),
+]
+AREAD={a[0]:a for a in AREAS}
